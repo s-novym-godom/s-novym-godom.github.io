@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вика, с Новым годом!</title>
+  <meta name="description" content="Новогодний подарок — персональная расшифровка по дате рождения.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0F1D40">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Вика, с Новым годом!">
+  <meta property="og:description" content="Здесь ваш подарок. Откройте и введите код активации.">
+  <meta property="og:image" content="https://s-novym-godom.github.io/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1D40'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23E3C877'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/great-vibes-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Подарок: поздравление, сертификат с кодом активации, выбор расшифровки и данные рождения -->
+<div id="view-gift">
+  <header class="sky">
+    <div class="sky__snow" aria-hidden="true"></div>
+    <div class="sky__inner">
+      <h1 class="greeting">Вика, <span>с&nbsp;Новым годом!</span></h1>
+      <p class="lede">Это ваш подарок — персональные расшифровки по&nbsp;дате, времени и&nbsp;месту рождения.</p>
+
+      <section class="cert" id="cert" aria-labelledby="cert-title" data-state="sealed">
+        <div class="cert__ribbon" aria-hidden="true">
+          <svg class="cert__bow" viewBox="0 0 120 96" focusable="false">
+            <path d="M60 42C42 8 6 4 8 34c2 24 34 20 52 8z" fill="#C21C36"/>
+            <path d="M60 42c18-34 54-38 52-8-2 24-34 20-52 8z" fill="#C21C36"/>
+            <path d="M60 42C46 24 26 20 19 33c12-2 27 3 41 9z" fill="#8E0F23"/>
+            <path d="M60 42c14-18 34-22 41-9-12-2-27 3-41 9z" fill="#8E0F23"/>
+            <path d="M55 46L37 92l12-7 7 9 6-46z" fill="#B5172F"/>
+            <path d="M65 46l18 46-12-7-7 9-6-46z" fill="#A3142A"/>
+            <rect x="50" y="32" width="20" height="20" rx="6" fill="#D4223E"/>
+          </svg>
+        </div>
+
+        <div class="cert__body">
+          <p class="cert__kind">Подарочный сертификат</p>
+          <h2 class="cert__title" id="cert-title">10 персональных расшифровок</h2>
+          <p class="cert__what">Натальные карты и&nbsp;бодиграфы — для себя и&nbsp;близких</p>
+        </div>
+
+        <div class="cert__stub">
+          <div class="cert__price">
+            <p class="cert__label">Стоимость</p>
+            <p class="cert__amount">
+              <span class="cert__sum">8&nbsp;900&nbsp;₽</span>
+              <span class="cert__free" id="cert-free" hidden>0&nbsp;₽</span>
+            </p>
+          </div>
+
+          <form class="cert__code" id="code-form" novalidate>
+            <label class="cert__label" for="code-input">Код активации</label>
+            <div class="cert__row">
+              <input id="code-input" name="code" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="code-hint code-error">
+              <button type="submit" class="btn" id="code-button">Активировать</button>
+            </div>
+            <p class="cert__hint" id="code-hint">Код пришёл вместе с подарком. С&nbsp;ним расшифровки откроются бесплатно.</p>
+            <p class="field-error" id="code-error" role="alert" hidden></p>
+          </form>
+
+          <p class="cert__done" id="code-done" hidden>Код принят, подарок оплачен. Осталось выбрать расшифровку и&nbsp;указать данные рождения.</p>
+        </div>
+
+        <div class="cert__stamp" aria-hidden="true"><span>Оплачено</span><span>подарком</span></div>
+      </section>
+    </div>
+  </header>
+
+  <main class="paper" id="unwrapped" hidden>
+    <!-- Сколько расшифровок сертификата открыто (число приходит с сервера) -->
+    <p class="quota" id="quota"></p>
+    <!-- Уже открытые расшифровки (запоминаются в этом браузере) -->
+    <section class="ready" id="ready" hidden>
+      <h2 class="paper__title">Ваши расшифровки</h2>
+      <ul class="ready__list" id="ready-list"></ul>
+      <button type="button" class="link" id="ready-more">Открыть ещё одну расшифровку</button>
+    </section>
+
+    <form class="order" id="birth-form" novalidate>
+      <fieldset class="choice">
+        <legend class="paper__title">Какую расшифровку открыть</legend>
+        <label class="option">
+          <input type="radio" name="kind" value="natal" checked>
+          <span class="option__body">
+            <span class="option__title">Натальная карта</span>
+            <span class="option__text">Ведическая астрология, Джйотиш. Лагна, Луна, Солнце и другие планеты вашей карты, Атмакарака и текущий период жизни.</span>
+          </span>
+        </label>
+        <label class="option">
+          <input type="radio" name="kind" value="hd">
+          <span class="option__body">
+            <span class="option__title">Бодиграф</span>
+            <span class="option__text">Дизайн Человека. Тип и Стратегия, Авторитет, Профиль, Центры, Каналы и все Ворота вашей карты.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <fieldset class="birth">
+        <legend class="paper__title">Данные рождения</legend>
+
+        <div class="field">
+          <label for="f-name">Имя того, для кого расшифровка</label>
+          <input id="f-name" name="name" type="text" value="Вика" maxlength="40" autocomplete="given-name">
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="l-date">Дата рождения</span>
+          <div class="field__row field__row--date" role="group" aria-labelledby="l-date">
+            <input id="f-day" name="day" type="text" inputmode="numeric" maxlength="2" placeholder="День" aria-label="День">
+            <select id="f-month" name="month" aria-label="Месяц">
+              <option value="">Месяц</option>
+              <option value="1">Январь</option><option value="2">Февраль</option><option value="3">Март</option>
+              <option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option>
+              <option value="7">Июль</option><option value="8">Август</option><option value="9">Сентябрь</option>
+              <option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option>
+            </select>
+            <input id="f-year" name="year" type="text" inputmode="numeric" maxlength="4" placeholder="Год" aria-label="Год">
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="l-time">Время рождения</span>
+          <div class="field__row field__row--time" role="group" aria-labelledby="l-time">
+            <input id="f-hour" name="hour" type="text" inputmode="numeric" maxlength="2" placeholder="Часы" aria-label="Часы">
+            <span class="field__colon" aria-hidden="true">:</span>
+            <input id="f-minute" name="minute" type="text" inputmode="numeric" maxlength="2" placeholder="Минуты" aria-label="Минуты">
+          </div>
+          <p class="field__hint">Как можно точнее — как в свидетельстве о рождении или бирке из роддома. От времени зависит вся расшифровка.</p>
+        </div>
+
+        <div class="field field--city">
+          <label for="f-city">Город рождения</label>
+          <input id="f-city" name="city" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="city-list" aria-autocomplete="list" placeholder="Начните вводить название">
+          <ul class="city-list" id="city-list" role="listbox" hidden></ul>
+          <p class="field__hint" id="city-hint">Выберите город из списка подсказок.</p>
+        </div>
+      </fieldset>
+
+      <p class="field-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn--wide" id="open-button">Открыть расшифровку</button>
+    </form>
+  </main>
+</div>
+
+<!-- Расшифровка: открывается здесь же, по адресу с меткой #natal=… или #hd=… -->
+<div id="view-report" hidden>
+  <nav class="bar" aria-label="Расшифровка">
+    <button type="button" class="link" id="back-button">Вернуться к подарку</button>
+    <button type="button" class="link" id="print-button">Распечатать или сохранить в PDF</button>
+  </nav>
+  <p class="report-state" id="report-loading">Открываем расшифровку — это займёт несколько секунд…</p>
+  <div class="report-state report-state--error" id="report-error" hidden>
+    <p id="report-error-text"></p>
+    <button type="button" class="btn" id="report-retry">Попробовать ещё раз</button>
+  </div>
+  <article class="report" id="report"></article>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
