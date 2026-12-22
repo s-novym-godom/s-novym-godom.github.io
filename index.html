@@ -44,14 +44,14 @@
         <div class="cert__body">
           <p class="cert__kind">Подарочный сертификат</p>
           <h2 class="cert__title" id="cert-title">10 персональных расшифровок</h2>
-          <p class="cert__what">Натальные карты и&nbsp;бодиграфы — для себя и&nbsp;близких</p>
+          <p class="cert__what">Западная и&nbsp;ведическая астрология, Дизайн Человека — для себя и&nbsp;близких</p>
         </div>
 
         <div class="cert__stub">
           <div class="cert__price">
             <p class="cert__label">Стоимость</p>
             <p class="cert__amount">
-              <span class="cert__sum">8&nbsp;900&nbsp;₽</span>
+              <span class="cert__sum">12&nbsp;900&nbsp;₽</span>
               <span class="cert__free" id="cert-free" hidden>0&nbsp;₽</span>
             </p>
           </div>
@@ -88,17 +88,24 @@
       <fieldset class="choice">
         <legend class="paper__title">Какую расшифровку открыть</legend>
         <label class="option">
-          <input type="radio" name="kind" value="natal" checked>
+          <input type="radio" name="kind" value="west" checked>
           <span class="option__body">
-            <span class="option__title">Натальная карта</span>
-            <span class="option__text">Ведическая астрология, Джйотиш. Лагна, Луна, Солнце и другие планеты вашей карты, Атмакарака и текущий период жизни.</span>
+            <span class="option__title">Западная астрология</span>
+            <span class="option__text">Натальная карта в тропическом зодиаке. Солнце, Луна и Асцендент, планеты в знаках и домах, аспекты между ними.</span>
+          </span>
+        </label>
+        <label class="option">
+          <input type="radio" name="kind" value="natal">
+          <span class="option__body">
+            <span class="option__title">Ведическая астрология</span>
+            <span class="option__text">Натальная карта Джйотиш. Лагна, Луна, Солнце и другие планеты вашей карты, Атмакарака и текущий период жизни.</span>
           </span>
         </label>
         <label class="option">
           <input type="radio" name="kind" value="hd">
           <span class="option__body">
-            <span class="option__title">Бодиграф</span>
-            <span class="option__text">Дизайн Человека. Тип и Стратегия, Авторитет, Профиль, Центры, Каналы и все Ворота вашей карты.</span>
+            <span class="option__title">Дизайн Человека</span>
+            <span class="option__text">Бодиграф. Тип и Стратегия, Авторитет, Профиль, Центры, Каналы и все Ворота вашей карты.</span>
           </span>
         </label>
       </fieldset>
@@ -150,7 +157,7 @@
   </main>
 </div>
 
-<!-- Расшифровка: открывается здесь же, по адресу с меткой #natal=… или #hd=… -->
+<!-- Расшифровка: открывается здесь же, по адресу с меткой #west=…, #natal=… или #hd=… -->
 <div id="view-report" hidden>
   <nav class="bar" aria-label="Расшифровка">
     <button type="button" class="link" id="back-button">Вернуться к подарку</button>

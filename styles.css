@@ -413,6 +413,13 @@ img, svg { max-width: 100%; }
 .ring__dates { font-size: .9375rem; color: var(--ink-soft); }
 
 /* Бодиграф: схема и факты расчёта */
+/* Западная карта: круг знаков, домов и планет */
+.wheel-box { max-width: 32rem; margin: 0 auto 1rem; padding: .25rem; background: #fff; border: 1px solid var(--frost); border-radius: 12px; }
+.wheel { display: block; width: 100%; height: auto; font-family: var(--text); }
+.chapter__sub--tension { color: var(--cranberry-deep); }
+.chapter__sub--conjunction { color: var(--ink-soft); }
+.closing { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--frost); }
+
 .scheme { max-width: 30rem; margin: 0 auto 1rem; padding: .5rem; background: #fff; border: 1px solid var(--frost); border-radius: 12px; }
 .scheme .w-full { width: 100%; }
 .scheme .h-auto { height: auto; }
@@ -471,6 +478,6 @@ img, svg { max-width: 100%; }
   #view-gift, .bar, .more, .jump, .switch { display: none !important; }
   .report { max-width: none; padding: 0; font-size: 11.5pt; line-height: 1.55; }
   .report [data-rest][hidden] { display: block !important; }
-  .ring, .charts > div, .scheme { break-inside: avoid-page; }
+  .ring, .charts > div, .scheme, .wheel-box { break-inside: avoid-page; }
   .chapter h3, .part > h2, .block > h2 { break-after: avoid-page; }
 }
