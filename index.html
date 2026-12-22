@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вика, с Новым годом!</title>
-  <meta name="description" content="Новогодний подарок — персональная расшифровка по дате рождения.">
+  <meta name="description" content="Новогодний подарок — персональные чтения карты по дате рождения.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0F1D40">
   <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
     <div class="sky__snow" aria-hidden="true"></div>
     <div class="sky__inner">
       <h1 class="greeting">Вика, <span>с&nbsp;Новым годом!</span></h1>
-      <p class="lede">Это ваш подарок — персональные расшифровки по&nbsp;дате, времени и&nbsp;месту рождения.</p>
+      <p class="lede">Это ваш подарок — персональные чтения карты по&nbsp;дате, времени и&nbsp;месту рождения.</p>
 
       <section class="cert" id="cert" aria-labelledby="cert-title" data-state="sealed">
         <div class="cert__ribbon" aria-hidden="true">
@@ -43,8 +43,8 @@
 
         <div class="cert__body">
           <p class="cert__kind">Подарочный сертификат</p>
-          <h2 class="cert__title" id="cert-title">10 персональных расшифровок</h2>
-          <p class="cert__what">Западная и&nbsp;ведическая астрология, Дизайн Человека — для себя и&nbsp;близких</p>
+          <h2 class="cert__title" id="cert-title">10 персональных чтений карты</h2>
+          <p class="cert__what">Западная и&nbsp;ведическая астрология, Саде-Сати, Дизайн&nbsp;Человека — для себя и&nbsp;близких</p>
         </div>
 
         <div class="cert__stub">
@@ -62,11 +62,11 @@
               <input id="code-input" name="code" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="code-hint code-error">
               <button type="submit" class="btn" id="code-button">Активировать</button>
             </div>
-            <p class="cert__hint" id="code-hint">Код пришёл вместе с подарком. С&nbsp;ним расшифровки откроются бесплатно.</p>
+            <p class="cert__hint" id="code-hint">Код пришёл вместе с подарком. С&nbsp;ним чтения карты откроются бесплатно.</p>
             <p class="field-error" id="code-error" role="alert" hidden></p>
           </form>
 
-          <p class="cert__done" id="code-done" hidden>Код принят, подарок оплачен. Осталось выбрать расшифровку и&nbsp;указать данные рождения.</p>
+          <p class="cert__done" id="code-done" hidden>Код принят, подарок оплачен. Осталось выбрать чтение и&nbsp;указать данные рождения.</p>
         </div>
 
         <div class="cert__stamp" aria-hidden="true"><span>Оплачено</span><span>подарком</span></div>
@@ -79,14 +79,14 @@
     <p class="quota" id="quota"></p>
     <!-- Уже открытые расшифровки (запоминаются в этом браузере) -->
     <section class="ready" id="ready" hidden>
-      <h2 class="paper__title">Ваши расшифровки</h2>
+      <h2 class="paper__title">Ваши чтения карты</h2>
       <ul class="ready__list" id="ready-list"></ul>
-      <button type="button" class="link" id="ready-more">Открыть ещё одну расшифровку</button>
+      <button type="button" class="link" id="ready-more">Открыть ещё одно чтение</button>
     </section>
 
     <form class="order" id="birth-form" novalidate>
       <fieldset class="choice">
-        <legend class="paper__title">Какую расшифровку открыть</legend>
+        <legend class="paper__title">Какое чтение открыть</legend>
         <label class="option">
           <input type="radio" name="kind" value="west" checked>
           <span class="option__body">
@@ -102,6 +102,13 @@
           </span>
         </label>
         <label class="option">
+          <input type="radio" name="kind" value="sade">
+          <span class="option__body">
+            <span class="option__title">Саде-Сати</span>
+            <span class="option__text">Семь с половиной лет, когда Сатурн проходит рядом с Луной. Идёт ли этот период сейчас, даты всех периодов и фаз за жизнь, глава о вашем знаке Луны.</span>
+          </span>
+        </label>
+        <label class="option">
           <input type="radio" name="kind" value="hd">
           <span class="option__body">
             <span class="option__title">Дизайн Человека</span>
@@ -114,7 +121,7 @@
         <legend class="paper__title">Данные рождения</legend>
 
         <div class="field">
-          <label for="f-name">Имя того, для кого расшифровка</label>
+          <label for="f-name">Чья это карта: имя</label>
           <input id="f-name" name="name" type="text" value="Вика" maxlength="40" autocomplete="given-name">
         </div>
 
@@ -140,7 +147,7 @@
             <span class="field__colon" aria-hidden="true">:</span>
             <input id="f-minute" name="minute" type="text" inputmode="numeric" maxlength="2" placeholder="Минуты" aria-label="Минуты">
           </div>
-          <p class="field__hint">Как можно точнее — как в свидетельстве о рождении или бирке из роддома. От времени зависит вся расшифровка.</p>
+          <p class="field__hint">Как можно точнее — как в свидетельстве о рождении или бирке из роддома. От времени зависит вся карта.</p>
         </div>
 
         <div class="field field--city">
@@ -152,18 +159,18 @@
       </fieldset>
 
       <p class="field-error" id="form-error" role="alert" hidden></p>
-      <button type="submit" class="btn btn--wide" id="open-button">Открыть расшифровку</button>
+      <button type="submit" class="btn btn--wide" id="open-button">Прочитать карту</button>
     </form>
   </main>
 </div>
 
 <!-- Расшифровка: открывается здесь же, по адресу с меткой #west=…, #natal=… или #hd=… -->
 <div id="view-report" hidden>
-  <nav class="bar" aria-label="Расшифровка">
+  <nav class="bar" aria-label="Чтение карты">
     <button type="button" class="link" id="back-button">Вернуться к подарку</button>
     <button type="button" class="link" id="print-button">Распечатать или сохранить в PDF</button>
   </nav>
-  <p class="report-state" id="report-loading">Открываем расшифровку — это займёт несколько секунд…</p>
+  <p class="report-state" id="report-loading">Считаем карту — это займёт несколько секунд…</p>
   <div class="report-state report-state--error" id="report-error" hidden>
     <p id="report-error-text"></p>
     <button type="button" class="btn" id="report-retry">Попробовать ещё раз</button>

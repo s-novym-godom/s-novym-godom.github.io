@@ -473,11 +473,45 @@ img, svg { max-width: 100%; }
 
 /* ---------- Печать: всё раскрыто, без кнопок ---------- */
 
+/* Саде-Сати: что сейчас, периоды с лентой фаз, глава о знаке */
+.sade-now { padding: 1.35rem 1.5rem; border: 1px solid var(--frost); border-left: 5px solid var(--spruce); border-radius: 10px; background: var(--paper); }
+.sade-now.is-active { border-left-color: var(--cranberry); }
+.block.sade-now > h2 { font-size: clamp(1.3125rem, 4vw, 1.5rem); margin-bottom: .55rem; }
+.sade-now p:last-child { margin-bottom: 0; }
+.sade-period { padding: 1.1rem 0 1rem; border-top: 1px solid var(--frost); }
+.sade-period__head { margin-bottom: .2rem !important; font-weight: 600; color: var(--ink); }
+.sade-period__head span { font-weight: 400; color: var(--ink-soft); }
+.sade-track { position: relative; margin: 1.6rem 0 .9rem; }
+.sade-bar { display: flex; height: .85rem; border-radius: 999px; overflow: hidden; background: var(--frost); }
+.sade-bar > div { box-shadow: inset -1px 0 0 rgba(255, 255, 255, .7); }
+.sade-period.is-past .sade-bar { opacity: .5; }
+.ph-1 { background: #a9bbde; }
+.ph-2 { background: var(--night); }
+.ph-3 { background: #5f79b6; }
+.sade-mark { position: absolute; top: -.35rem; bottom: -.35rem; width: 3px; margin-left: -1.5px; background: var(--cranberry); border-radius: 2px; }
+.sade-mark span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: .75rem; font-weight: 600; color: var(--cranberry); white-space: nowrap; }
+.sade-phases { display: grid; gap: .45rem; font-size: 1rem; line-height: 1.5; }
+.sade-phases li { display: flex; gap: .65rem; }
+.sade-phases li > i { flex: none; width: .75rem; height: .75rem; margin-top: .4rem; border-radius: 50%; }
+.sade-phases li span { color: var(--ink-soft); }
+.sade-phases em { font-style: normal; font-weight: 600; color: var(--cranberry); }
+.sade-phases .sade-pause { display: block; font-size: .9375rem; }
+.sade-list { margin: 0 0 1.1rem 1.35rem; }
+ol.sade-list { list-style: decimal; }
+ul.sade-list { list-style: disc; }
+.sade-list li { margin-bottom: .55rem; padding-left: .2rem; }
+.sade-list li::marker { color: var(--foil); }
+.sade-table { margin-bottom: 1.25rem; }
+.sade-table td { vertical-align: top; }
+.sade-table td:first-child { width: 32%; font-weight: 600; }
+.sade-quote { margin: .3rem 0 1rem; padding: 1rem 1.25rem; border-left: 4px solid var(--foil); border-radius: 0 10px 10px 0; background: #fbf7ec; font-style: italic; color: var(--night); }
+.sade-quote p:last-child { margin-bottom: 0; }
+
 @media print {
   body { background: #fff; }
   #view-gift, .bar, .more, .jump, .switch { display: none !important; }
   .report { max-width: none; padding: 0; font-size: 11.5pt; line-height: 1.55; }
   .report [data-rest][hidden] { display: block !important; }
-  .ring, .charts > div, .scheme, .wheel-box { break-inside: avoid-page; }
+  .ring, .charts > div, .scheme, .wheel-box, .sade-track, .sade-quote, .chapter__figure { break-inside: avoid-page; }
   .chapter h3, .part > h2, .block > h2 { break-after: avoid-page; }
 }
